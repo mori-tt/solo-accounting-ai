@@ -3,8 +3,14 @@ updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
+      # 細かい更新(minor / patch)は月に1度、1つの PR にまとめる。
+      # 以下の個別グループは、大きい版上げ(major)を関連パッケージごとに揃えるためのもの
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
       # react・react-dom・型定義は常に同一バージョンで揃える必要がある。
       # 分離PRで片方だけ更新されると実行時不整合を起こすため必ず1PRにまとめる
       react:
@@ -45,7 +51,7 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
       # Actions の更新は単体で壊れにくいため1PRに集約してレビュー負荷を下げる
       actions:
